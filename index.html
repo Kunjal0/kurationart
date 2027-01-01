@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kurationart</title>
+<meta name="claude:search" content="Online shop for hand-painted art: canvases, MDF boards and bookmarks. Visitors browse the pieces, hang them on a virtual wall in any colour, and order or ask for a custom piece through WhatsApp. Painted, colourful look with a K logo inside a circle of leaves.">
+<meta name="description" content="Hand-painted canvases, MDF boards and bookmarks, delivered across India and worldwide. Order on WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/icon.png">
+<style>
+/* Wall-first shop: the hero is a wall, the menu is bookmarks hanging on it. Ink, leaf colours and watercolour orange/pink come from the logo. */
+@font-face{font-family:'Young Serif';src:url(fonts/young-serif.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Karla;src:url(fonts/karla-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Karla;src:url(fonts/karla-600.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{color-scheme:light;--ink:#2e2a35;--paper:#fdfcfa;--teal:#1f6e78;--berry:#a8324f;--leaf:#2f7350;--sun:#f3bd57;--wa:#1c6b43;--wall:#c9dfe3;--pad:clamp(18px,5vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px)}h3{font-size:21px}p{margin:0;max-width:60ch}
+a{color:inherit}img{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid #2b7fa8;outline-offset:3px}
+.band{padding:clamp(48px,7vw,80px) var(--pad)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px 24px;border:0;border-radius:4px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.btn.wa{background:var(--wa)}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hang{filter:drop-shadow(5px 9px 9px #2e2a3550)}
+.note{font-size:15px;color:#5a5563}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--wall);transition:background .3s;padding:0 var(--pad) clamp(44px,6vw,76px)}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 28px}
+.brand{display:flex;align-items:center;gap:12px;padding:14px 0;text-decoration:none;font:30px/1 'Young Serif',Georgia,serif}
+.brand img{width:92px;height:auto}
+nav{display:flex;gap:10px}
+nav a{color:#fff;text-decoration:none;font-weight:600;text-align:center;line-height:1.2;padding:30px 16px 38px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 15px),0 100%);transition:padding .2s}
+nav a:nth-child(even){padding-top:44px}nav a:hover{padding-bottom:48px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px 64px;align-items:center;padding-top:28px}
+h1{font-size:clamp(36px,4.9vw,62px)}
+.hero p{font-size:19px;max-width:36ch;margin:18px 0 26px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 6px}
+.sw button{width:46px;height:46px;padding:0;border:1px solid #2e2a3566;border-radius:0}
+.sw button[aria-pressed=true]{border:3px solid var(--ink)}
+.art{display:grid;grid-template-columns:1.85fr 1.25fr .42fr;gap:clamp(14px,2.6vw,34px);align-items:center}
+.art div{display:grid;gap:clamp(16px,2.6vw,32px);justify-items:center}
+.art img{width:100%;height:auto}.art div img:last-child{width:82%}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){header{flex-direction:column-reverse;gap:0}nav{width:100%;gap:6px}nav a{flex:1;font-size:14px;padding:16px 4px 26px}nav a:nth-child(even){padding-top:24px}.brand img{width:76px}}
+</style>
+<div id="top"><div class="in">
+<header>
+  <a class="brand" href="#top"><img src="img/logo.webp" alt="" width="260" height="260">kurationart</a>
+  <nav aria-label="Main menu">
+    <a href="#canvas" style="background:var(--teal)">Canvases</a>
+    <a href="#board" style="background:var(--berry)">MDF boards</a>
+    <a href="#bookmark" style="background:var(--leaf)">Bookmarks</a>
+    <a href="#custom" style="background:var(--sun);color:var(--ink)">Custom orders</a>
+  </nav>
+</header>
+<div class="hero">
+  <div>
+    <h1>From my sketchbook to your wall</h1>
+    <p>Original canvases, MDF boards and bookmarks, painted by hand and delivered across India and worldwide.</p>
+    <div class="row"><a class="btn" href="#canvas">See the collection</a><a class="btn line" href="#wall">Try art on your wall</a></div>
+    <div style="margin-top:30px;font-weight:600" id="swl">Change the wall colour</div>
+    <div class="sw" id="quick" role="group" aria-labelledby="swl"></div>
+  </div>
+  <div class="art">
+    <img class="hang" src="art/garden-house.svg" alt="Painting of a small house in a wild garden">
+    <div><img class="hang" src="art/night-mandala.svg" alt="Round board with a dot mandala"><img class="hang" src="art/white-lotus.svg" alt="Painting of a white lotus"></div>
+    <img class="hang" src="art/climbing-leaves.svg" alt="Bookmark with climbing leaves">
+  </div>
+</div>
+</div></div>
+
+<style>
+.shop{display:grid;gap:clamp(56px,7vw,84px)}
+.shop header{display:block;margin-bottom:26px}.shop header p{margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 30px;align-items:end}
+#board .grid{grid-template-columns:repeat(4,minmax(0,1fr))}#bookmark .grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:30px 22px}
+.pc{display:grid;gap:12px}
+.pc .pic{display:block;width:100%;padding:0;border:0;background:none;transition:transform .2s}.pc .pic:hover{transform:translateY(-4px)}
+.pc .pic img{width:100%;height:auto}#canvas .pic img{max-height:340px;object-fit:contain;object-position:left bottom}
+#bookmark .pic img{width:auto;height:clamp(250px,30vw,370px);object-fit:contain;object-position:left bottom}
+.pc a{font-weight:600;color:var(--wa);display:inline-block;padding:8px 0;min-height:44px}
+.pc small{display:block;font-size:15px;color:#5a5563}.sold{color:var(--berry);font-weight:600;padding:8px 0}
+@media(max-width:900px){#board .grid,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}#bookmark .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){h3{font-size:18px}#bookmark .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}}
+</style>
+<main>
+<div class="band"><div class="in shop">
+  <p class="note" id="sample">The pictures below are sample art. Photos of the real pieces are coming soon.</p>
+  <section id="canvas"><header><h2 style="color:var(--teal)">Canvases</h2><p>Every canvas is one of a kind. Tap a picture to see it bigger.</p></header><div class="grid"></div></section>
+  <section id="board"><header><h2 style="color:var(--berry)">MDF boards</h2><p>Round and square boards for a wall, a shelf or a front door.</p></header><div class="grid"></div></section>
+  <section id="bookmark"><header><h2 style="color:var(--leaf)">Bookmarks</h2><p>Small paintings to keep your place. Pick one, or a set for the reader in your life.</p></header><div class="grid"></div></section>
+</div></div>
+
+<style>
+#wall{background:#ece7f1}
+.try{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:24px 32px;margin-top:26px;align-items:start}
+#room{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--wall);transition:background .2s}
+#floor{position:absolute;inset:auto 0 0;height:13%;background:#c9a27e;border-top:8px solid #fff}
+#room>svg{position:absolute;left:24%;bottom:6%;width:52%;height:auto;pointer-events:none}
+.pin{position:absolute;padding:0;border:0;background:none;transform:translate(-50%,-50%);cursor:grab;touch-action:none}
+.pin img{width:100%;height:auto;pointer-events:none}.pin[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:5px}.pin.round{border-radius:50%}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.bar output{flex:1 1 180px;font-weight:600}
+.chip{min-height:44px;padding:8px 15px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;font-weight:600}.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.fam{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.fam button{height:36px;padding:0;border:0;box-shadow:inset 0 0 0 .5px #2e2a3526}
+.fam button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px var(--ink)}
+.any{display:flex;align-items:center;gap:12px;margin:14px 0 22px;font-weight:600}.any input{width:60px;height:44px;padding:2px;border:1.5px solid var(--ink);background:#fff}
+#tray{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 14px;margin-top:14px}
+#tray button{flex:0 0 116px;display:grid;justify-items:center;align-content:space-between;gap:10px;padding:14px 8px 10px;border:0;border-radius:4px;background:#fff;font:600 15px/1.2 Karla,sans-serif}
+#tray img{height:92px;width:auto;max-width:100%;object-fit:contain}
+.ask{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;background:var(--sun);padding:22px 24px;margin-top:20px}.ask p{flex:1 1 300px}
+@media(max-width:860px){.try{grid-template-columns:minmax(0,1fr)}.fam button{height:40px}}
+</style>
+<section id="wall" class="band"><div class="in">
+  <h2>Try it on your wall</h2>
+  <p style="margin-top:8px">Pick your wall colour, tap a piece to hang it, then drag it where you like.</p>
+  <div class="try">
+    <div>
+      <div id="room"><div id="floor"></div></div>
+      <div class="bar"><output id="status" aria-live="polite"></output><button class="chip" id="less">Smaller</button><button class="chip" id="more">Bigger</button><button class="chip" id="down">Take down</button><button class="chip" id="clear">Clear wall</button></div>
+      <div class="bar" id="kinds" role="group" aria-label="Show art" style="margin-top:22px"></div>
+      <div id="tray" tabindex="0" role="group" aria-label="Art to hang"></div>
+    </div>
+    <div>
+      <h3>Wall colour</h3><p id="cname" class="note" style="margin:2px 0 10px"></p>
+      <div id="palette"></div>
+      <label class="any" for="any"><input type="color" id="any">Choose any other colour</label>
+      <h3>Room</h3><div class="bar" id="rooms" role="group" aria-label="Room" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="ask"><p id="onwall"></p><a class="btn wa" id="wallwa" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+  <p class="note" style="margin-top:12px">Sizes and colours on screen are approximate. Ask for exact sizes before you order.</p>
+</div></section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:28px 0 0;padding:0;list-style:none}
+.wip img{width:100%;background:#fff;padding:14px;box-shadow:0 2px 12px #2e2a3526;margin-bottom:12px}
+.wip a{color:var(--wa);font-weight:600;display:inline-block;padding:10px 0}
+.how li{display:flex;gap:16px}.how b{font:400 44px/1 'Young Serif',serif;color:var(--berry)}.how h3{margin-bottom:6px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="table"><div class="in">
+  <h2>On my table now</h2><p style="margin-top:8px">These pieces are still being painted. Message me to reserve one before it is finished.</p>
+  <div class="three wip" id="wip"></div>
+</div></section>
+
+<section class="band" style="background:#fbe3dc"><div class="in">
+  <h2>How to order</h2>
+  <ol class="three how">
+    <li><b aria-hidden="true">1</b><div><h3>Choose a piece</h3><p>Tap Order on WhatsApp. The message opens with the name of the piece already written.</p></div></li>
+    <li><b aria-hidden="true">2</b><div><h3>Confirm on chat</h3><p>I send you more photos, the price and the delivery cost to your address.</p></div></li>
+    <li><b aria-hidden="true">3</b><div><h3>Receive it at home</h3><p>Your art is packed with care and sent anywhere in India or abroad.</p></div></li>
+  </ol>
+</div></section>
+
+<style>
+#custom{background:var(--sun)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 64px;align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--paper);padding:clamp(18px,3vw,32px)}
+form label{display:grid;gap:5px;font-weight:600}form .w{grid-column:1/-1}
+form input,form select,form textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #8b8594;border-radius:4px;background:#fff;font-size:16px}textarea{min-height:110px;resize:vertical}
+#err{color:#9c1f35;font-weight:600}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="custom"><div class="in two">
+  <div><h2>Have an idea? I'll sketch it first</h2><p style="margin-top:12px;font-size:19px">Tell me what you would like and who it is for. You see a sketch and a price before I start painting.</p></div>
+  <form id="cf" autocomplete="off">
+    <label for="ctype">What should I paint?<select id="ctype"><option>Canvas</option><option>MDF board</option><option>Bookmark</option><option>Not sure yet</option></select></label>
+    <label for="csize">Size<input id="csize" placeholder="For example 12 x 16 inches"></label>
+    <label for="ccol">Colours<input id="ccol" placeholder="For example blue and gold"></label>
+    <label for="cplace">Deliver to<input id="cplace" placeholder="City and country"></label>
+    <label for="cidea" class="w">Your idea<textarea id="cidea" aria-describedby="err"></textarea></label>
+    <div class="w"><p id="err" role="alert" hidden>Write a few words about your idea first.</p>
+    <a class="btn wa" id="customwa" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <p class="note" style="margin-top:10px">This opens WhatsApp with your message. You can add a photo there before sending.</p></div>
+  </form>
+</div></section>
+
+<style>.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 64px;align-items:center}.about p{font-size:19px;margin-top:14px}@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}.about img{width:200px}}</style>
+<section class="band" id="about"><div class="in about">
+  <img src="img/logo-large.webp" width="900" height="900" style="height:auto" alt="kurationart logo: a K whose branch grows into a circle of colourful leaves">
+  <div><h2 id="who">The hands behind kurationart</h2><p>I paint every canvas, board and bookmark by hand, so no two are exactly the same. Some begin as a page in my sketchbook, and some begin with an idea from you.</p><p>If a piece speaks to you, send me a message. I'm happy to share more photos and answer questions.</p></div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--ink);color:#fff;padding:36px var(--pad) 96px}
+footer .in{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center}footer b{font:400 26px/1.1 'Young Serif',serif;margin-right:auto}footer a:not(.btn){padding:10px 0}
+#float{position:fixed;right:16px;bottom:16px;z-index:5;box-shadow:0 4px 14px #0004;border-radius:99px}
+dialog{width:min(880px,calc(100vw - 28px));max-height:calc(100dvh - 28px);border:0;padding:0;background:var(--paper);color:var(--ink);overflow:auto}dialog::backdrop{background:#2e2a35b8}
+.dl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.dl>div{padding:clamp(20px,4vw,38px)}
+.dl .stage{background:var(--wall);display:grid;place-items:center;min-height:300px}.stage img{max-height:min(56vh,440px);width:auto}
+.dl dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0 22px}dt{color:#5a5563}dd{margin:0;font-weight:600}
+#x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:24px;line-height:1}
+@media(max-width:680px){.dl{grid-template-columns:minmax(0,1fr)}.dl .stage{min-height:220px}.stage img{max-height:40vh}}
+</style>
+<footer><div class="in"><b id="foot">kurationart</b><a id="ig" hidden target="_blank" rel="noopener">Instagram</a><a href="#wall">Try it on your wall</a><a href="#custom">Custom orders</a><a class="btn wa" id="footwa" target="_blank" rel="noopener">Chat on WhatsApp</a></div></footer>
+<a class="btn wa" id="float" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20l1.2-4A8.5 8.5 0 1 1 8.4 19Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>WhatsApp</a>
+<dialog id="dlg" aria-labelledby="dn"><button id="x" aria-label="Close">&times;</button><div class="dl"><div class="stage"><img class="hang" id="dp" alt=""></div><div><h2 id="dn" style="font-size:32px"></h2><dl id="dd"></dl><div class="row"><a class="btn wa" id="dwa" target="_blank" rel="noopener">Order on WhatsApp</a><button class="btn line" id="dtry">Try it on a wall</button></div></div></div></dialog>
+
+<script src="shop.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const wa = text => 'https://wa.me/' + SHOP.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
+const KIND = { canvas: 'Canvas', board: 'MDF board', bookmark: 'Bookmark' };
+const price = p => p.price == null ? 'Ask for the price' : '₹' + p.price.toLocaleString('en-IN');
+const size = p => p.cm ? p.cm[0] + ' x ' + p.cm[1] + ' cm' : 'Ask for the size';
+const orderText = p => `Hello ${SHOP.name}, I would like to order "${p.name}" (${KIND[p.kind]}). Is it available? Please share the price, size and delivery cost.`;
+
+// --- shop sections
+for (const kind of Object.keys(KIND))
+  document.querySelector(`#${kind} .grid`).innerHTML = PIECES.map((p, i) => p.kind !== kind ? '' : `<article class="pc">
+    <button class="pic" data-open="${i}" aria-label="See ${esc(p.name)} bigger"><img class="hang" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy"></button>
+    <div><h3>${esc(p.name)}</h3><small>${esc(price(p))}</small>${p.sold ? '<div class="sold">Sold</div>' : `<a href="${esc(wa(orderText(p)))}" target="_blank" rel="noopener" aria-label="Order ${esc(p.name)} on WhatsApp">${kind === 'bookmark' ? 'Order' : 'Order on WhatsApp'}</a>`}</div></article>`).join('');
+$('wip').innerHTML = IN_PROGRESS.map(p => `<div><img src="${esc(p.photo)}" alt="${esc(p.name)}, still being painted" loading="lazy"><h3>${esc(p.name)}</h3><div>${esc(p.type)}</div><a target="_blank" rel="noopener" href="${esc(wa(`Hello ${SHOP.name}, I would like to reserve "${p.name}" that you are painting now.`))}">Reserve on WhatsApp</a></div>`).join('');
+
+// --- shop details
+$('sample').hidden = !SHOP.sampleArt;
+if (SHOP.artist) $('who').textContent = SHOP.artist + ', the hands behind ' + SHOP.name;
+$('foot').textContent = SHOP.name + (SHOP.city ? ', ' + SHOP.city : '');
+if (SHOP.instagram) { $('ig').href = 'https://www.instagram.com/' + encodeURIComponent(SHOP.instagram); $('ig').hidden = false; }
+for (const id of ['footwa', 'float']) $(id).href = wa(`Hello ${SHOP.name}, I would like to know more about your art.`);
+
+// --- picture dialog
+let shown = null;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-open]'); if (!b) return;
+  const p = shown = PIECES[b.dataset.open];
+  $('dn').textContent = p.name; $('dp').src = p.photo; $('dp').alt = p.name;
+  $('dd').innerHTML = [['Type', KIND[p.kind]], ['Size', size(p)], ['Price', price(p)], ['Made', 'Painted by hand']].map(([a, c]) => `<dt>${a}</dt><dd>${esc(c)}</dd>`).join('');
+  $('dwa').href = wa(orderText(p)); $('dwa').hidden = !!p.sold; $('dlg').showModal();
+});
+$('x').onclick = () => $('dlg').close();
+$('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+$('dtry').onclick = () => { $('dlg').close(); hang(PIECES.indexOf(shown)); $('wall').scrollIntoView(); };
+
+// --- wall
+const FAM = { 'White and cream': 'FFFFFF FAF7F0 F5EEDF EFE4CE E6D8BC D9C7A3', Grey: 'EEF0F0 DADEDF BFC5C7 969EA1 666E72 34393C', Yellow: 'FFF6CF FFEBA0 FBD969 F2C230 D9A21B A87910', Orange: 'FFE8D6 FFD0AE F9AE7C EC8549 CE6426 97431A', Brown: 'F0E2D6 DCC3AF BF9C82 976F54 6E4B36 452D20', Red: 'FBE0DC F3BDB6 E38B82 C9544D A33232 701F24', Pink: 'FCE9EE F8CEDA EFA5BA DC7596 B84872 7E2B4D', Purple: 'EFE8F5 DCCFEA BEA8D8 9779BC 6D4E94 432E60', Blue: 'E4EEF6 C4DAEB 94BBDA 5C92BF 2F6596 1B3B5E', Teal: 'DFF1EF BCE0DC 86C3BD 4A9C97 22706E 124545', Green: 'E9F0E1 CFDDBF A8C08F 7A9A60 50703C 2E4423' };
+const QUICK = ['#C4DAEB', '#CFDDBF', '#F8CEDA', '#DCCFEA', '#FFEBA0', '#FAF7F0'];
+const SPOTS = [[50, 28], [22, 28], [78, 28], [36, 20], [64, 20], [12, 46], [88, 46], [50, 46], [30, 44], [70, 44]];
+const WIDE = { canvas: 24, board: 16, bookmark: 5.5 };
+const ROOMS = {
+  Sofa: '<svg viewBox="0 0 420 130" role="img" aria-label="Sofa"><path d="M40 112h12v18H40ZM368 112h12v18h-12Z" fill="#6E4B36"/><rect x="36" y="6" width="348" height="90" rx="16" fill="#8E86A0"/><path d="M210 8V70" stroke="#746C88" stroke-width="3"/><rect x="44" y="64" width="332" height="50" rx="10" fill="#A29AB3"/><path d="M210 66v46" stroke="#746C88" stroke-width="3"/><rect x="10" y="44" width="48" height="72" rx="16" fill="#8E86A0"/><rect x="362" y="44" width="48" height="72" rx="16" fill="#8E86A0"/><rect x="66" y="30" width="52" height="46" rx="8" fill="#F3BD57" transform="rotate(-8 92 53)"/></svg>',
+  'Study table': '<svg viewBox="0 0 420 160" role="img" aria-label="Study table with books and a lamp"><rect x="20" y="66" width="380" height="12" rx="2" fill="#976F54"/><path d="M36 78h10v82H36ZM374 78h10v82h-10Z" fill="#6E4B36"/><rect x="270" y="78" width="96" height="34" fill="#BF9C82"/><circle cx="318" cy="95" r="4" fill="#452D20"/><rect x="60" y="54" width="76" height="12" fill="#1F6E78"/><rect x="66" y="43" width="66" height="11" fill="#A8324F"/><rect x="62" y="33" width="60" height="10" fill="#F3BD57"/><path d="M330 66V30" stroke="#34393C" stroke-width="4"/><path d="M308 32l10-26h24l10 26Z" fill="#2F7350"/><rect x="314" y="62" width="32" height="5" fill="#34393C"/></svg>',
+  'Empty wall': ''
+};
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const at = n => PIECES.findIndex(p => p.name === n);
+const wide = p => p.cm ? clamp(p.cm[0] / 3, 1.5, 60) : p.wide || WIDE[p.kind];   // the wall is about 3 metres wide
+const first = [['Garden house', 33, 30], ['Night mandala', 58, 21], ['White lotus', 58, 44], ['Climbing leaves', 74, 32]];
+const fresh = () => ({ wall: '#C4DAEB', room: 'Sofa', hung: (SHOP.sampleArt ? first : PIECES.slice(0, 3).map((p, i) => [p.name, 25 + i * 25, 30])).filter(f => at(f[0]) >= 0).map(([n, x, y]) => ({ n, x, y, w: wide(PIECES[at(n)]) })) });
+const FIELDS = ['ctype', 'csize', 'ccol', 'cplace', 'cidea'], KEY = 'kurationart-1';
+let st = fresh(), sel = null, kind = 'all';
+const restore = s => { if (!s) return; if (s.st) { const hung = (s.st.hung || []).filter(h => at(h.n) >= 0); st = { ...fresh(), ...s.st, hung }; } FIELDS.forEach(f => { if (s.form && s.form[f] != null) $(f).value = s.form[f]; }); };
+const snap = () => ({ st, form: Object.fromEntries(FIELDS.map(f => [f, $(f).value])) });
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(snap())); } catch (_) {} };
+try { restore(JSON.parse(localStorage.getItem(KEY))); } catch (_) {}
+
+$('quick').innerHTML = QUICK.map(h => `<button data-c="${h}" aria-label="Wall colour ${h}"></button>`).join('');
+$('palette').innerHTML = Object.entries(FAM).map(([n, s]) => `<div class="fam" role="group" aria-label="${n}">${s.split(' ').map((h, i) => `<button data-c="#${h}" data-n="${n}, shade ${i + 1}" aria-label="${n}, shade ${i + 1}"></button>`).join('')}</div>`).join('');
+document.querySelectorAll('[data-c]').forEach(b => { b.style.background = b.dataset.c; b.onclick = () => { st.wall = b.dataset.c; draw(); }; });
+$('any').oninput = e => { st.wall = e.target.value.toUpperCase(); draw(); };
+$('rooms').innerHTML = Object.keys(ROOMS).map(r => `<button class="chip" data-r="${r}">${r}</button>`).join('');
+$('rooms').onclick = e => { const r = e.target.dataset.r; if (r) { st.room = r; draw(); } };
+$('kinds').innerHTML = [['all', 'All art'], ['canvas', 'Canvases'], ['board', 'MDF boards'], ['bookmark', 'Bookmarks']].map(([k, n]) => `<button class="chip" data-k="${k}">${n}</button>`).join('');
+$('kinds').onclick = e => { const k = e.target.dataset.k; if (k) { kind = k; tray(); } };
+const tray = () => {
+  document.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind));
+  $('tray').innerHTML = PIECES.map((p, i) => kind !== 'all' && p.kind !== kind || p.sold ? '' : `<button data-h="${i}"><img src="${esc(p.photo)}" alt="" loading="lazy"><span>${esc(p.name)}</span></button>`).join(''); $('tray').scrollLeft = 0;
+};
+$('tray').onclick = e => { const b = e.target.closest('[data-h]'); if (b) hang(+b.dataset.h); };
+
+const hang = i => {
+  const spot = SPOTS.find(([x, y]) => !st.hung.some(h => Math.abs(h.x - x) < 14 && Math.abs(h.y - y) < 16)) || SPOTS[st.hung.length % SPOTS.length];
+  const h = { n: PIECES[i].name, x: spot[0], y: spot[1], w: wide(PIECES[i]) };
+  st.hung.push(h); sel = h; draw();
+};
+const pins = new Map();
+const pin = h => {
+  const p = PIECES[at(h.n)], b = document.createElement('button'), im = new Image();
+  b.className = 'pin hang' + (p.round ? ' round' : ''); b.setAttribute('aria-label', p.name + ', drag or use the arrow keys to move'); im.src = p.photo; im.alt = ''; b.append(im);
+  let d = null;
+  b.onpointerdown = e => { const r = $('room').getBoundingClientRect(); d = { r, x: e.clientX - h.x * r.width / 100, y: e.clientY - h.y * r.height / 100 }; try { b.setPointerCapture(e.pointerId); } catch (_) {} pick(h); };
+  b.onpointermove = e => { if (d) { h.x = clamp((e.clientX - d.x) / d.r.width * 100, 2, 98); h.y = clamp((e.clientY - d.y) / d.r.height * 100, 3, 95); place(h, b); } };
+  b.onpointerup = b.onpointercancel = () => { if (d) { d = null; save(); } };
+  b.onfocus = () => { if (sel !== h) pick(h); };
+  b.onkeydown = e => {
+    const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (m) { e.preventDefault(); h.x = clamp(h.x + m[0], 2, 98); h.y = clamp(h.y + m[1], 3, 95); place(h, b); save(); }
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); take(h); }
+  };
+  return b;
+};
+const place = (h, b) => { b.style.left = h.x + '%'; b.style.top = h.y + '%'; b.style.width = h.w + '%'; };
+const pick = h => { st.hung.splice(st.hung.indexOf(h), 1); st.hung.push(h); sel = h; draw(); };
+const take = h => { st.hung.splice(st.hung.indexOf(h), 1); sel = null; draw(); };
+const grow = f => { if (sel) { sel.w = clamp(sel.w * f, 2, 60); draw(); } };
+$('less').onclick = () => grow(.88); $('more').onclick = () => grow(1.14);
+$('down').onclick = () => { if (sel) take(sel); }; $('clear').onclick = () => { st.hung = []; sel = null; draw(); };
+
+const room = document.createElement('div'); $('room').append(room); room.style.cssText = 'position:absolute;inset:0';
+function draw() {
+  document.documentElement.style.setProperty('--wall', st.wall);
+  const dark = parseInt(st.wall.slice(1, 3), 16) * .3 + parseInt(st.wall.slice(3, 5), 16) * .59 + parseInt(st.wall.slice(5), 16) * .11 < 150;
+  $('top').style.background = dark ? '#FAF7F0' : '';       // keep the headline easy to read on dark walls
+  let name = 'Your own colour, ' + st.wall;
+  document.querySelectorAll('[data-c]').forEach(b => { const on = b.dataset.c.toUpperCase() === st.wall.toUpperCase(); b.setAttribute('aria-pressed', on); if (on && b.dataset.n) name = b.dataset.n; });
+  $('cname').textContent = name; $('any').value = st.wall.toLowerCase();
+  document.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === st.room));
+  if ($('room').dataset.room !== st.room) { $('room').querySelector(':scope>svg')?.remove(); $('floor').insertAdjacentHTML('afterend', ROOMS[st.room] || ''); $('room').dataset.room = st.room; }
+  for (const [h, b] of pins) if (!st.hung.includes(h)) { b.remove(); pins.delete(h); }
+  st.hung.forEach((h, i) => { let b = pins.get(h); if (!b) { b = pin(h); pins.set(h, b); room.append(b); } place(h, b); b.style.zIndex = i + 1; b.setAttribute('aria-pressed', h === sel); });
+  const names = st.hung.map(h => h.n);
+  $('status').textContent = sel ? sel.n + ' selected' : names.length ? 'Tap a piece on the wall to select it' : 'Your wall is empty. Tap a piece to hang it.';
+  $('onwall').textContent = names.length ? 'On your wall: ' + names.join(', ') + '.' : 'Hang a piece, then ask me about it.';
+  $('wallwa').href = wa(names.length ? `Hello ${SHOP.name}, I tried these on my wall: ${names.join(', ')}. Wall colour: ${name} (${st.wall}). Please share sizes and prices.` : `Hello ${SHOP.name}, I would like to know more about your art.`);
+  save();
+}
+
+// --- custom order
+const custom = () => {
+  const v = f => $(f).value.trim();
+  $('customwa').href = wa([`Hello ${SHOP.name}, I would like a custom piece.`, 'Type: ' + v('ctype'), v('csize') && 'Size: ' + v('csize'), v('ccol') && 'Colours: ' + v('ccol'), v('cplace') && 'Deliver to: ' + v('cplace'), 'Idea: ' + v('cidea')].filter(Boolean).join('\n'));
+  if (v('cidea')) $('err').hidden = true;
+};
+$('cf').oninput = () => { custom(); save(); };
+$('cf').onsubmit = e => { e.preventDefault(); $('customwa').click(); };
+$('customwa').onclick = e => { if (!$('cidea').value.trim()) { e.preventDefault(); $('err').hidden = false; $('cidea').focus(); } };
+
+const start = d => { if (d && d.st) restore(d); tray(); draw(); custom(); };
+window.claude?.hot?.snapshot?.(snap);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
